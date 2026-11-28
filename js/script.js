@@ -9,9 +9,16 @@
   /* ---------- Static content ---------- */
   $('#heroName').textContent = P.name; $('#heroRole').textContent = P.title + ' · ' + P.year;
   $('#fName').textContent = P.name; $('#fRole').textContent = P.title;
+  $('#fullName').textContent = P.fullName; $('#aboutRole').textContent = P.title;
   $('#portrait').src = P.portrait; $('#intro').textContent = P.intro;
   $('#navlinks').innerHTML = ['about'].concat(S.map(s => s.id)).map(id => `<a href="#${id}">${id === 'about' ? 'About' : S.find(s => s.id === id).title}</a>`).join('') + '<a href="#contact">Contact</a>';
   $('#contactLinks').innerHTML = `<a class="pill" href="mailto:${P.email}">${P.email}</a>` + P.links.map(l => `<a class="pill" href="${l.href}" target="_blank" rel="noreferrer">${l.label}</a>`).join('');
+  const nl = $('#navlinks'), mb = $('#menuBtn');
+  function menu(open) { nl.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); document.body.style.overflow = open ? 'hidden' : ''; }
+  mb.onclick = () => menu(!nl.classList.contains('open'));
+  nl.addEventListener('click', e => { if (e.target.tagName === 'A') menu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+  addEventListener('resize', () => { if (innerWidth > 800) menu(false); });
   $('#toTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   /* ---------- Hero title (letters) ---------- */
@@ -90,7 +97,7 @@
   pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sc.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xb6ff2e, size: .03 })));
   sc.add(new THREE.AmbientLight(0xffffff, .5));
   const l1 = new THREE.PointLight(0xb6ff2e, 1.6, 30); l1.position.set(3, 3, 4); const l2 = new THREE.PointLight(0xffffff, 1.2, 30); l2.position.set(-4, -2, 3); sc.add(l1, l2);
-  function resize() { const w = cv.clientWidth, h = cv.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  function resize() { const w = cv.clientWidth, h = cv.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.position.z = cam.aspect < 1 ? 7 + (1 / cam.aspect - 1) * 4.5 : 7; cam.updateProjectionMatrix(); }
   resize(); addEventListener('resize', resize);
   let mx = 0, my = 0, t = 0, visible = true;
   addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });

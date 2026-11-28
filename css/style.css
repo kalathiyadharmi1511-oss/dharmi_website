@@ -15,7 +15,16 @@ a{color:inherit}
 .nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.5rem;background:linear-gradient(#000a,transparent)}
 .logo{font-family:Unbounded;font-weight:900;color:var(--neon);text-decoration:none}
 #navlinks{display:flex;gap:1.2rem;font-size:.85rem}#navlinks a{text-decoration:none;color:var(--silver)}#navlinks a:hover{color:var(--neon)}
-@media(max-width:800px){#navlinks{display:none}}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.25);border-radius:.6rem;width:44px;height:44px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;z-index:75}
+.menu-btn span{width:20px;height:2px;background:#fff;transition:.3s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:800px){
+.menu-btn{display:flex}
+#navlinks{position:fixed;inset:0;background:rgba(5,5,5,.96);backdrop-filter:blur(12px);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;font-size:1.4rem;font-family:Unbounded;opacity:0;visibility:hidden;transition:.35s;z-index:72}
+#navlinks.open{display:flex;opacity:1;visibility:visible}
+.logo{position:relative;z-index:75}}
 .hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;text-align:center}
 #hero3d{position:absolute;inset:0;width:100%;height:100%}
 .lines{position:absolute;inset:0;width:100%;height:100%}.lines line{stroke:var(--neon);stroke-width:.12;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 2.4s .4s forwards}
@@ -63,3 +72,5 @@ a{color:inherit}
 .lb[hidden]{display:none}.lb #lbImg{max-height:72vh;object-fit:contain;border-radius:.6rem;box-shadow:0 0 60px -10px rgba(182,255,46,.5)}
 #lbClose{position:absolute;top:1rem;right:1rem}.lb-cap{margin-top:1rem}.lb-cap .pill{margin-top:.8rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+#fullName{margin-bottom:.2rem}#aboutRole{margin-bottom:1rem}
