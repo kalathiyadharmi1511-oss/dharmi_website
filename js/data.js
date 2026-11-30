@@ -5,7 +5,7 @@
  * layout: 'grid' | 'showcase' (3D packaging) | 'horizontal' (banners) | 'typography'
  * ==================================================================== */
 window.PROFILE = {
-  name: 'Dharmi Umeshbhai Kalathiya', fullName: 'Dharmi Kalathiya Umeshbhai', title: 'Graphic Designer', year: '2026',
+  name: 'Dharmi Umeshbhai Kalathiya', fullName: 'Dharmi Umeshbhai Kalathiya', title: 'Graphic Designer', year: '2026',
   intro: "I'm a creative Graphic Designer with a passion for exploring new ideas and creating beautiful designs. I enjoy working with Photoshop and CorelDRAW to design logos, posters, social media posts, and more.",
   portrait: 'images/portrait.jpg',
   skills: [{ name: 'Photoshop', level: 90 }, { name: 'CorelDRAW', level: 85 }, { name: 'Adobe Illustrator', level: 75 }], // levels are placeholders
